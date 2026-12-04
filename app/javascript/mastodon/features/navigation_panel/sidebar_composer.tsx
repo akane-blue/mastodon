@@ -1,6 +1,9 @@
 import { ComposeForm } from '@/mastodon/features/compose/form';
 import { useBreakpoint } from '@/mastodon/features/ui/hooks/useBreakpoint';
+import { useConfirmBeforePageClose } from '@/mastodon/hooks/useConfirmBeforePageClose';
 import { sidebarComposer } from '@/mastodon/initial_state';
+import { selectComposerIsChanged } from '@/mastodon/reducers/slices/composer';
+import { useAppSelector } from '@/mastodon/store';
 
 import classes from './sidebar_composer.module.scss';
 
@@ -48,6 +51,11 @@ export const SidebarComposer: React.FC<{
   mode: 'slide-out' | 'static';
 }> = ({ multiColumn, mode }) => {
   const isShown = useIsShownInPanel(multiColumn, mode);
+  const isComposerChanged = useAppSelector(selectComposerIsChanged);
+
+  // The floating composer, which asks before the page is closed with an
+  // unsent draft, is not rendered while this one is shown
+  useConfirmBeforePageClose(isShown && isComposerChanged);
 
   if (!isShown) {
     return null;

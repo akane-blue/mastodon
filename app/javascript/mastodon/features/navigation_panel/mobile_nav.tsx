@@ -13,7 +13,6 @@ import { Button, IconButton } from '@/mastodon/components/button';
 import { Menu, MenuList, MenuTrigger } from '@/mastodon/components/menu';
 import { FOCUS_TARGET } from '@/mastodon/components/navigation_focus_target';
 import { ComposeButton } from '@/mastodon/features/compose/trigger';
-import { useCloseOnHistoryBack } from '@/mastodon/hooks/useCloseOnHistoryBack';
 import { useIdentity } from '@/mastodon/identity_context';
 import {
   registrationsOpen,
@@ -29,6 +28,7 @@ import { useAppDispatch, useAppSelector } from '@/mastodon/store';
 import { NavigationPanel, handleSearchLinkClick } from '.';
 import { AccountMenuItems } from './account_menu_items';
 import { LogoLockup } from './header';
+import { useFollowRequestsCount } from './hooks';
 import {
   AccountButton,
   MiniHomeLink,
@@ -41,6 +41,7 @@ import { MiniNavigationLink } from './navigation_link';
 export const MobileNavigation: React.FC = () => {
   const dispatch = useAppDispatch();
   const { signedIn } = useIdentity();
+  const followRequestsCount = useFollowRequestsCount({ fetch: signedIn });
 
   const openMobileNav = useCallback(() => {
     dispatch(openMobileMenu());
@@ -48,7 +49,7 @@ export const MobileNavigation: React.FC = () => {
 
   // Hide the mobile sign-up button if registrations are closed or
   // SSO is used (as there's not much room for a detailed label)
-  const hasSignUpButton = !sso_redirect && !registrationsOpen;
+  const hasSignUpButton = !sso_redirect && registrationsOpen;
 
   const signupUrl = useAppSelector(
     (state) => state.server.server.item?.registrations.url ?? '/auth/sign_up',
@@ -85,14 +86,21 @@ export const MobileNavigation: React.FC = () => {
             </li>
             <li>
               <Menu>
-                <MenuTrigger as={AccountButton}>
+                <MenuTrigger
+                  as={AccountButton}
+                  badgeCount={followRequestsCount}
+                  badgeType='dot'
+                >
                   <FormattedMessage
                     id='tabs_bar.account'
                     defaultMessage='Account'
                   />
                 </MenuTrigger>
                 <MenuList placement='top-end' offset={8}>
-                  <AccountMenuItems context='mobile' />
+                  <AccountMenuItems
+                    context='mobile'
+                    followRequestsCount={followRequestsCount}
+                  />
                 </MenuList>
               </Menu>
             </li>
@@ -247,16 +255,6 @@ export const SlideOutNavigation: React.FC<{
   useEffect(() => {
     dispatch(closeMobileMenu());
   }, [pathWithSearch, dispatch]);
-
-  // Close after browser back navigation
-  useCloseOnHistoryBack(
-    () => {
-      dispatch(closeMobileMenu());
-    },
-    {
-      active: isOpen,
-    },
-  );
 
   return (
     <div

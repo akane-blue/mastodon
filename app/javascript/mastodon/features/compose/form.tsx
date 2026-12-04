@@ -7,9 +7,8 @@ import { insertEmojiCompose } from '@/mastodon/actions/compose';
 import type { OnEmojiPick } from '@/mastodon/components/emoji/picker';
 import { normalizeKey } from '@/mastodon/components/hotkeys/utils';
 import {
-  closeComposer,
+  closeOrMinimizeComposer,
   getComposerTextarea,
-  selectComposerIsChanged,
   submitComposer,
 } from '@/mastodon/reducers/slices/composer';
 import { useAppDispatch, useAppSelector } from '@/mastodon/store';
@@ -51,7 +50,6 @@ export const ComposeForm: React.FC<
 
   const { onEmojiPick, onSubmit } = useComposeHandlers({
     redirectOnSuccess,
-    headless,
     closeOnEscape,
   });
 
@@ -107,11 +105,9 @@ const allowedAroundShortCode =
 
 function useComposeHandlers({
   redirectOnSuccess,
-  headless,
   closeOnEscape,
 }: {
   redirectOnSuccess?: boolean;
-  headless?: boolean;
   closeOnEscape?: boolean;
 }) {
   const text = useAppSelector((state) => state.compose.get('text') as string);
@@ -119,7 +115,6 @@ function useComposeHandlers({
   const dispatch = useAppDispatch();
 
   const isModalOpen = useAppSelector((state) => state.modal.stack.size > 0);
-  const isComposerChanged = useAppSelector(selectComposerIsChanged);
   useEffect(() => {
     function escapeComposer(event: KeyboardEvent) {
       const key = normalizeKey(event.key);
@@ -128,27 +123,17 @@ function useComposeHandlers({
       }
 
       if (!event.defaultPrevented) {
-        dispatch(closeComposer());
+        dispatch(closeOrMinimizeComposer());
       }
-    }
-
-    function closePage(event: BeforeUnloadEvent) {
-      if (isComposerChanged && !headless) {
-        event.preventDefault();
-        return true;
-      }
-      return;
     }
 
     if (closeOnEscape) {
       document.addEventListener('keydown', escapeComposer);
     }
-    window.addEventListener('beforeunload', closePage);
     return () => {
       document.removeEventListener('keydown', escapeComposer);
-      window.removeEventListener('beforeunload', closePage);
     };
-  }, [dispatch, headless, closeOnEscape, isComposerChanged, isModalOpen]);
+  }, [dispatch, closeOnEscape, isModalOpen]);
 
   const onEmojiPick: OnEmojiPick = useCallback(
     (emoji) => {

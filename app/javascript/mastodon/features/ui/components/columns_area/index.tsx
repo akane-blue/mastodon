@@ -1,13 +1,10 @@
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 
 import classNames from 'classnames';
 
 import { ComposeButton } from '@/mastodon/features/compose/trigger';
 import { NavigationPanel } from '@/mastodon/features/navigation_panel';
-import {
-  MobileNavigation,
-  SlideOutNavigation,
-} from '@/mastodon/features/navigation_panel/mobile_nav';
+import { MobileNavigation } from '@/mastodon/features/navigation_panel/mobile_nav';
 import { useIsSidebarComposerActive } from '@/mastodon/features/navigation_panel/sidebar_composer';
 import { useMergedRefs } from '@/mastodon/hooks/useMergedRefs';
 import { useScrollSensor } from '@/mastodon/hooks/useScrollSensor';
@@ -31,19 +28,21 @@ export const ColumnsArea: React.FC<{
   const isMobile = useBreakpoint('openable');
 
   const { accountId } = useIdentity();
+  const shouldFocusToggleButtonRef = useRef(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useStorageState<boolean>(
     `navigation-sidebar-collapsed${singleColumn ? '' : '-multi-column'}`,
     singleColumn ? false : true,
     { prefix: accountId },
   );
   const toggleIsCollapsed = useCallback(() => {
+    shouldFocusToggleButtonRef.current = true;
     setIsSidebarCollapsed(!isSidebarCollapsed);
   }, [isSidebarCollapsed, setIsSidebarCollapsed]);
 
   const multiColScrollSensor = useScrollSensor();
   const isSidebarComposerActive =
     useIsSidebarComposerActive(isSidebarCollapsed);
-  const { rootRef, rootClassName } = useWiderColumn(
+  const { rootRef, mainRef, mainClassName } = useWiderColumn(
     isSidebarComposerActive,
     isSidebarCollapsed,
   );
@@ -73,6 +72,7 @@ export const ColumnsArea: React.FC<{
           <NavigationPanel
             collapsed={isSidebarCollapsed}
             onToggleCollapsed={toggleIsCollapsed}
+            shouldFocusToggleButtonRef={shouldFocusToggleButtonRef}
           />
         </div>
         {isMobile ? <MobileNavigation /> : <ComposeButton />}
@@ -83,9 +83,9 @@ export const ColumnsArea: React.FC<{
   }
 
   return (
-    <main
+    <div
       ref={multiColRef}
-      className={classNames(multiColClasses.root, rootClassName)}
+      className={multiColClasses.root}
       data-collapsed={isSidebarCollapsed}
     >
       <div
@@ -96,12 +96,17 @@ export const ColumnsArea: React.FC<{
           multiColumn
           collapsed={isSidebarCollapsed}
           onToggleCollapsed={toggleIsCollapsed}
+          shouldFocusToggleButtonRef={shouldFocusToggleButtonRef}
         />
       </div>
-      {multiColScrollSensor.sensor}
-      {isMobile && <SlideOutNavigation multiColumn />}
       {!isSidebarComposerActive && <ComposeButton />}
-      <MultiColumnContent>{children}</MultiColumnContent>
-    </main>
+      <main
+        ref={mainRef}
+        className={classNames(multiColClasses.main, mainClassName)}
+      >
+        {multiColScrollSensor.sensor}
+        <MultiColumnContent>{children}</MultiColumnContent>
+      </main>
+    </div>
   );
 };

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 
 import classNames from 'classnames';
 
+import IconLogoSvg from '@/images/logo-symbol-icon.svg?react';
 import logo from '@/images/logo_icon.png';
 import wordmarkLogo from '@/images/logo_wordmark.png';
 import wordmarkLogoLight from '@/images/logo_wordmark_lightbg.png';
@@ -30,15 +31,13 @@ export const IconLogo: React.FC<React.ComponentPropsWithRef<'svg'>> = ({
   role = 'img',
   ...otherProps
 }) => (
-  <svg
+  <IconLogoSvg
     viewBox='0 0 79 79'
     className={classNames('logo logo--icon', className)}
     role={role}
+    aria-label={role !== 'presentation' ? 'Mastodon' : undefined}
     {...otherProps}
-  >
-    {role !== 'presentation' && <title>Mastodon</title>}
-    <use xlinkHref='#logo-symbol-icon' />
-  </svg>
+  />
 );
 
 export const SymbolLogo: React.FC = () => (

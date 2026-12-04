@@ -53,17 +53,20 @@ export const StatusAttachments: React.FC<{
 
   const attachment = status.media_attachments[0];
   if (attachment) {
+    // Extra div wrapper for issue in Chromium browsers where flexbox overrides the aspect ratio.
     return (
-      <MediaAttachments
-        statusId={statusId}
-        accountId={status.account.id}
-        statusHidden={status.hidden && !!status.spoiler_text}
-        sensitive={status.sensitive}
-        language={status.translation?.language ?? status.language}
-        attachment={attachment}
-        restAttachments={status.media_attachments.slice(1)}
-        defaultPosterUrl={status.account.avatar_static}
-      />
+      <div>
+        <MediaAttachments
+          statusId={statusId}
+          accountId={status.account.id}
+          statusHidden={status.hidden && !!status.spoiler_text}
+          sensitive={status.sensitive}
+          language={status.translation?.language ?? status.language}
+          attachment={attachment}
+          restAttachments={status.media_attachments.slice(1)}
+          defaultPosterUrl={status.account.avatar_static}
+        />
+      </div>
     );
   }
 
@@ -291,7 +294,7 @@ const MediaAttachments: React.FC<{
   if (isMediaAttachmentOfType(attachment, 'video')) {
     const original = attachment.meta?.original;
     return (
-      <MediaAttachmentWrapper {...wrapperProps} type='video'>
+      <MediaAttachmentWrapper {...wrapperProps} type='video' aspectRatioForce>
         <Video
           src={attachment.url}
           alt={description}
@@ -365,10 +368,7 @@ const MediaAttachmentWrapper: React.FC<MediaAttachmentWrapperProps> = ({
         // the button below, whose click bubbles up to this handler.
         // eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events
         <div
-          className={classNames(
-            classes.gallerySpoilerBox,
-            mediaFilters.length > 0 && classes.gallerySpoilerFilter,
-          )}
+          className={classes.gallerySpoilerBox}
           data-interactive-post-content='true'
           onClick={onToggle}
         >
@@ -404,7 +404,8 @@ const MediaAttachmentWrapper: React.FC<MediaAttachmentWrapperProps> = ({
         >
           {children}
         </Suspense>
-        {visible && (
+
+        {visible && !statusHidden && (
           <IconButton
             icon={EyeSlashIcon}
             className={classes.gallerySpoilerButton}

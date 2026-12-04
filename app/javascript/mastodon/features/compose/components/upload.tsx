@@ -2,8 +2,6 @@ import { useCallback } from 'react';
 
 import { FormattedMessage } from 'react-intl';
 
-import classNames from 'classnames';
-
 import {
   ArrowsLeftRightIcon,
   EyeIcon,
@@ -60,7 +58,7 @@ export const ComposeUpload: React.FC<
   }, [dispatch]);
 
   if (!attachment || attachment.type === 'unknown') {
-    return <div className={classNames(classes.mediaUpload, className)} />;
+    return <div className={className} />;
   }
 
   if (attachment.type === 'audio') {
@@ -154,13 +152,20 @@ export const ComposeUpload: React.FC<
   );
 };
 
-const ComposeAudioUpload: React.FC<{
+export const ComposeAudioUpload: React.FC<{
   attachment: ComposeAttachment<ApiAudioAttachmentJSON>;
 }> = ({ attachment }) => {
   const { id, preview_url } = attachment;
   const sensitive = useAppSelector((state) => !!state.compose.get('spoiler'));
 
   const dispatch = useAppDispatch();
+
+  const handleAltEdit = useCallback(() => {
+    dispatch(
+      openModal({ modalType: 'FOCAL_POINT', modalProps: { mediaId: id } }),
+    );
+  }, [dispatch, id]);
+
   const handleDelete = useCallback(() => {
     dispatch(undoUploadCompose(id));
   }, [dispatch, id]);
@@ -177,6 +182,16 @@ const ComposeAudioUpload: React.FC<{
         className={classes.audioControl}
         controlsList='nodownload noplaybackrate'
       />
+
+      <Button
+        size='md'
+        variant={attachment.description ? 'ghost' : 'solid'}
+        leadingIcon={attachment.description ? PencilSimpleIcon : PlusIcon}
+        onClick={handleAltEdit}
+        className={classes.audioAltButton}
+      >
+        ALT
+      </Button>
 
       <IconButton
         size='md'

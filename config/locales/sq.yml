@@ -37,10 +37,19 @@ sq:
     self_follow_error: Ndjekja e llogarisë personale nuk lejohet
   admin:
     account_actions:
-      action: Kryeje veprimin
       already_silenced: Kjo llogari është kufizuar tashmë.
       already_suspended: Kjo llogari është pezulluar tashmë.
-      title: Kryeni veprim moderimi te %{acct}
+      notification_title: Njoftime & Mesazhe Përdoruesi
+      text_box_title: Pasoja të këtij veprimi
+      title: 'Kryeni veprim moderimi mbi @%{acct}:'
+      types:
+        delete: Fshini postime
+        disable: Ngrije llogarinë
+        mark_as_sensitive: Vëruni shenjë postimeve si me spec
+        none: Dërgoni një sinjalizim
+        sensitive: I vini shenjë një llogarie si me spec
+        silence: Kufizoni llogari
+        suspend: Pezulloni llogari
     account_moderation_notes:
       create: Lini një shënim
       created_msg: Shënimi i moderimit u krijua me sukses!
@@ -221,6 +230,7 @@ sq:
         destroy_account: Fshi të Dhëna Llogarie
         destroy_announcement: Fshije Lajmërimin
         destroy_canonical_email_block: Fshini Bllokim Email-esh
+        destroy_collection: Fshije Koleksionin
         destroy_custom_emoji: Fshi Emotikon Vetjak
         destroy_domain_allow: Fshi Lejim Përkatësie
         destroy_domain_block: Fshi Bllokim Përkatësie
@@ -235,11 +245,9 @@ sq:
         disable_2fa_user: Çaktivizo 2FA-në
         disable_custom_emoji: Çaktivizo Emotikon Vetjak
         disable_relay: Çaktivizoje Relenë
-        disable_sign_in_token_auth_user: Çaktivizoni për Përdoruesin Mirëfilltësim Me Token Email-i
         disable_user: Çaktivizo Përdorues
         enable_custom_emoji: Aktivizo Emotikon Vetjak
         enable_relay: Aktivizoje Relenë
-        enable_sign_in_token_auth_user: Aktivizoni për Përdoruesin Mirëfilltësim Me Token Email-i
         enable_user: Aktivizo Përdorues
         memorialize_account: Bëje Llogari Përkujtimore
         promote_user: Promovojeni Përdoruesin
@@ -247,6 +255,7 @@ sq:
         reject_appeal: Hidheni Poshtë Apelimin
         reject_user: Hidhe Poshtë Përdoruesin
         remove_avatar_user: Hiqe Avatarin
+        remove_header_user: Hiqi Kryet
         reopen_report: Rihape Raportimin
         resend_user: Ridërgo Email Ripohimi
         reset_password_user: Ricaktoni Fjalëkalimin
@@ -260,6 +269,7 @@ sq:
         unsilence_account: Hiqe Heshtimin e Llogarisë
         unsuspend_account: Hiqe Pezullimin e Llogarisë
         update_announcement: Përditëso Lajmërimin
+        update_collection: Përditësoje Koleksionin
         update_custom_emoji: Përditëso Emoxhi Vetjake
         update_domain_block: Përditëso Bllok Përkatësish
         update_ip_block: Përditësoni rregull IP
@@ -306,11 +316,9 @@ sq:
         disable_2fa_user_html: "%{name} çaktivizoi domosdoshmërinë për dyfaktorësh për përdoruesin %{target}"
         disable_custom_emoji_html: "%{name} çaktivizoi emoxhin %{target}"
         disable_relay_html: "%{name} çaktivizoi relenë %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} çaktivizoi mirëfilltësim me token email për %{target}"
         disable_user_html: "%{name} çaktivizoi hyrje për përdoruesin %{target}"
         enable_custom_emoji_html: "%{name} aktivizoi emoxhin %{target}"
         enable_relay_html: "%{name} aktivizoi relenë %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} aktivizoi mirëfilltësim me token email për %{target}"
         enable_user_html: "%{name} aktivizoi hyrje për përdoruesin %{target}"
         listable_tag_html: mund të sugjerohet
         memorialize_account_html: "%{name} e shndërroi llogarinë e %{target} në një faqe përkujtimore"
@@ -322,6 +330,7 @@ sq:
         reject_appeal_html: "%{name} hodhi poshtë apelim vendimi moderimi nga %{target}"
         reject_user_html: "%{name} hodhi poshtë regjistrimin nga %{target}"
         remove_avatar_user_html: "%{name} hoqi avatarin e %{target}"
+        remove_header_user_html: "%{name} hoqi kryet e %{target}"
         reopen_report_html: "%{name} rihapi raportimin %{target}"
         resend_user_html: "%{name} ridërgoi email ripohimi për %{target}"
         reset_password_user_html: "%{name} ricaktoi fjalëkalimi për përdoruesin %{target}"
@@ -759,6 +768,7 @@ sq:
         '31556952': 1 vit
         '86400': 1 ditë
         '94670856': 3 vjet
+      format_error: Përdorni një adresë IP të plotë, ose bllok CIDR.
       new:
         title: Krijoni rregull IP të ri
       no_ip_block_selected: S’u ndryshua ndonjë rregull IP, ngaqë s’u përzgjodh ndonjë i tillë
@@ -815,14 +825,16 @@ sq:
       title: Marrëdhënie të %{acct}
     relays:
       add_new: Shtoni rele të re
+      bidirectional: Dykahëshe
+      broadcast: Transmetim
       delete: Fshije
       description_html: Një <strong>rele federimesh</strong> është një shërbyes ndërmjetës që shkëmben vëllime të mëdha mesazhesh publike mes shërbyesve që janë pajtuar në të dhe publikojnë në të. <strong>Mund t’u vijë në ndihmë shërbyesve të vegjël dhe të mesëm të gjejnë lëndë nga fediversi</strong>, gjë që përndryshe do të kërkonte që përdoruesit vendorë të ndiqnin dorazi persona të tjerë nëpër shërbyes të largët.
       disable: Çaktivizoje
       disabled: E çaktivizuar
       enable: Aktivizoje
-      enable_hint: Pasi të aktivizohet, shërbyesi juaj do të pajtohet te krejt mesazhet publike prej kësaj releje, dhe do të fillojë të dërgojë në të mesazhet publike të këtij shërbyesi.
       enabled: E aktivizuar
-      inbox_url: URL releje
+      opt_in: Zgjidhni përdorimin
+      opt_out: Zgjidhni reshtjen e përdorimit
       pending: Në pritje të miratimit të relesë
       save_and_enable: Ruaje dhe aktivizoje
       setup: Ujdisni një lidhje releje
@@ -848,7 +860,7 @@ sq:
         silence_description_html: Llogaria do të jetë e dukshme vetëm për ata që e ndjekin atë tashmë, ose e kërkojnë dorazi, duke kufizuar rëndë shtrirjen e saj. Kjo mund të prapakthehet përherë. Kjo mbyll krejt raportimet kundër kësaj llogarie.
         suspend_description_html: Llogaria dhe krejt lënda e saj do të jetë e papërdoshme dhe së fundi do të fshihet, ndërsa ndërveprimi me të do të jetë i pamundur. Kjo është e prapakthyeshme brenda 30 ditësh. Kjo mbyll krejt raportimet kundër kësaj llogarie.
         warn_description_html: Përdoreni këtë që të dërgoni një sinjalizim te përdoruesi, pa shkaktuar çfarëdo veprimi tjetër.
-      actions_description_html: Vendosni cili veprim të kryhet për të zgjidhur këtë raportim. Nëse ndërmerrni një veprim ndëshkues kundër llogarisë së raportuar, atyre do t’u dërgohet një njoftim me email, hiq rastin kur përzgjidhet kategoria <strong>I padëshiruar</strong>.
+      actions_description_html: Vendosni cili veprim të kryhet për të zgjidhur këtë njoftim. Nëse ndërmerrni një veprim ndëshkues kundër llogarisë së njoftuar, do të jeni në gjendje të përzgjidhni ç’të shfaqet te njoftimi email që do t’u dërgohet, hiq rastet kur është përzgjedhur kategoria <strong>Spam</strong>.
       actions_description_remote_html: Vendosni cili veprim të ndërmerret për zgjidhjen e këtij raportimi. Kjo do të prekë vetëm mënyrën se si shërbyesi <strong>juaj</strong> komunikon me këtë llogari të largët dhe se si e trajtojnë lëndën e saj.
       actions_no_posts: Ky raportim s’ka ndonjë postim të përshoqëruar, për fshirje
       add_to_report: Shtoni më tepër te raportimi
@@ -901,14 +913,24 @@ sq:
       statuses: Postime (%{count})
       statuses_description_html: Lënda problematike do të citohet në komunikimin me llogarinë e raportuar
       summary:
+        account_action_preamble_html:
+          one: Nga njoftimi <a href="%{report_path}">#%{report}</a> me %{count} postim të përzgjedhur
+          other: Nga njoftimi <a href="%{report_path}">#%{report}</a> me %{count} postime të përzgjedhur
+          zero: Nga njoftimi <a href="%{report_path}">#%{report}</a> pa postime të përzgjedhur
         action_preambles:
           delete_html: 'Ju ndan një hap nga <strong>heqja</strong> e disa postimeve të <strong>@%{acct}</strong>. Kjo do të sjellë:'
+          disable_html: 'Ju ndan një hap nga <strong>ngrirja</strong> e llogarisë së <strong>@%{acct}</strong>. Kjo do të sjellë:'
           mark_as_sensitive_html: 'Ju ndan një hap nga <strong>vënia shenjë</strong> disa postimeve të <strong>@%{acct}</strong> si <strong>me spec</strong>. Kjo do të sjellë:'
+          none_html: 'Ju ndan një hap nga <strong>paralajmërimi</strong> i <strong>@%{acct}</strong>. Kjo do të sjellë:'
+          sensitive_html: 'Ju ndan një hap nga <strong>vënia shenjë</strong> llogarisë nga <strong>@%{acct}</strong> si <strong>me spec</strong>. Kjo do të sjellë:'
           silence_html: 'Ju ndan një hap nga <strong>kufizimi</strong> i llogarisë së <strong>@%{acct}</strong>. Kjo do të sjellë:'
           suspend_html: 'Ju ndan një hap nga <strong>pezullimi</strong> i llogarisë së <strong>@%{acct}</strong>. Kjo do të sjellë:'
         actions:
           delete_html: Hiqi postimet fyese
+          disable_html: Pengoje përdoruesin të përdorë llogarinë e vet, por mos fshi apo fshih lëndë të tij
           mark_as_sensitive_html: Vëru shenjë si me spec mediave të postimeve fyese
+          none_html: Dërgojini përdoruesit një paralajmërim, pa shkaktuar ndonjë veprim tjetër
+          sensitive_html: Bëj që bashkëngjitjeve media të këtij përdoruesi t’u vihet shenjë si me spec
           silence_html: Kufizoje fort shtrirjen e <strong>@%{acct}</strong>, duke e bërë profilin dhe lëndën e tij të dukshme vetëm për persona që e ndjekin tashmë, ose që kërkojnë dorazi për profilin e tij
           suspend_html: Pezulloje <strong>@%{acct}</strong>, duke e bërë profilin dhe lëndën e tij të pahapshme dhe të pamundur ndërveprimin me të
         close_report: 'Vëri shenjë raportimit #%{id} si të zgjidhur'
@@ -1260,50 +1282,6 @@ sq:
       appeal_approved: Apeluar
       appeal_pending: Apelim pezull
       appeal_rejected: Apelimi u hodh poshtë
-    system_checks:
-      database_schema_check:
-        message_html: Ka migrime bazash të dhënash pezull. Ju lutemi, kryejini, për të qenë të sigurt se aplikacioni sillet siç priteet
-      elasticsearch_analysis_index_mismatch:
-        message_html: Rregulliemt për analizues treguesi Elasticsearch janë të vjetruara. Ju lutemi, ekzekutoni <code>tootctl search deploy --only-mapping --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: Grupi juaj i instancave Elasticsearch s’është i shëndetshëm (gjendje e verdhë), s’mund të përdoren veçoritë e kërkimit
-      elasticsearch_health_yellow:
-        message_html: Grupi juaj i instancave Elasticsearch s’është i shëndetshëm (gjendje e verdhë), mund të doni të hetoni shkakun
-      elasticsearch_index_mismatch:
-        message_html: Përshoqërimet e treguesit të Elasticsearch-it janë të vjetruara. Ju lutemi, xhironi <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Shihni dokumentimin
-        message_html: Grupi i instancave tuaja Elasticsearch ka më shumë se një nyjë, por Mastodon-i s’është formësuar t’i përdorë ato.
-      elasticsearch_preset_single_node:
-        action: Shihni dokumentimin
-        message_html: Grupi i instancave tuaja Elasticsearch ka vetëm një nyjë, <code>ES_PRESET</code> i duhet dhënë vlera <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Treguesi juaj i sistemit Elasticsearch është i vjetruar, për shkak të një ndryshimi rregullimesh. Për ta përditësuar, ju lutemi, xhironi <code>tootctl search deploy --reset-chewy</code>.
-      elasticsearch_running_check:
-        message_html: S’u lidh dot me Elasticsearch. Ju lutemi, kontrolloni nëse ky xhiron, ose çaktivizoni kërkimin në tërë tekstin
-      elasticsearch_version_check:
-        message_html: 'Version Elasticsearch i papërputhshëm: %{value}'
-        version_comparison: Xhiron Elasticsearch %{running_version}, ndërkohë që është i domosdoshëm %{required_version}
-      rules_check:
-        action: Administroni rregulla shërbyesi
-        message_html: S’keni përcaktuar ndonjë rregull shërbyesi.
-      sidekiq_process_check:
-        message_html: S’ka proces Sidekiq në punë për %{value} radhë. Ju lutemi, shqyrtoni formësimin tuaj për Sidekiq-un
-      software_version_check:
-        action: Shihni përditësimet e gatshme
-        message_html: Ka gati një përditësim Mastodon-i.
-      software_version_critical_check:
-        action: Shihni përditësimet e gatshme
-        message_html: Ka të gatshëm një përditësim kritik të Mastodon-it, ju lutemi, përditësojeni sa më shpejt të jetë e mundur.
-      software_version_patch_check:
-        action: Shihni përditësimet e gatshme
-        message_html: Ka të gatshëm një përditësim ndreqjeje të metash Mastodon-i.
-      upload_check_privacy_error:
-        action: Për më tepër hollësi, shihni këtu
-        message_html: "<strong>Shërbyesi juaj është formësuar keq. Privatësia e përdoruesve tuaj është në rrezik.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Për më tepër hollësi, shihni këtu
-        message_html: "<strong>Depozita juaj e objekteve është e formësuar keq. Privatësia e përdoruesve tuaj është në rrezik.</strong>"
     tags:
       moderation:
         not_usable: Të papërdorshme
@@ -1449,6 +1427,8 @@ sq:
       delete: Fshije
       dropdown:
         all_actions: Krejt veprimet
+        delete: Fshije
+        mark_as_sensitive: Vëri shenjë si rezervat
         none: Kujdes
         silence: Kufizoje
         suspend: Pezulloje
@@ -1743,7 +1723,6 @@ sq:
       your_appeal_pending: Keni parashtruar një apelim
       your_appeal_rejected: Apelimi juaj është hedhur poshtë
   edit_profile:
-    other: Tjetër
     privacy_redesign_body: Zgjedhja për shfaqjen e ndjekjeve dhe ndjekësve tuaj tanimë bëhet drejt e nga profili juaj.
     redesign_body: Përpunimi i profilit tanimë mund të kryhet drejt e nga faqja e profilit.
     redesign_button: Kalo atje
@@ -2187,9 +2166,11 @@ sq:
     privacy_hint_html: Kontrolloni sa doni të tregoni prej vetes për të mirën e të tjerëve. Njerëzit zbulojnë profile interensante dhe aplikacione të lezetshme duke shfletuar ndjekjet e personave të tjerë dhe duke parë se prej cilëve aplikacione postuan, por mund të parapëlqeni ta mbani të fshehur këtë.
     reach: Shtrirje
     reach_hint_html: Kontrolloni zbulimin dhe ndjekjen tuaj nga persona të rinj. Doni që postimet tuaja të shfaqen në skenën Exploroni? Doni që persona të tjerë t’ju shohin te rekomandimet për ndjekje prej tyre? Doni të pranohen automatikisht ndjekësit e rinj, apo të keni kontroll të imët mbi secilin rast?
+    relays_hint_html: Për më tepër mund të zgjidhni përdorim relesh të paraformësuara që shëprndajnë postimet tuaja publike te një publik edhe më i gjerë nëpër Fedivers.
     search: Kërkim
     search_hint_html: Kontrolloni mënyrën se si do t’ju gjejnë. Doni që njerëzit t’ju gjejnë përmes çka keni postuar botërisht? Doni që njerëz jashtë Mastodon-it ta gjejnë profilin tuaj kur kërkojnë në internet? Ju lutemi, kini parasysh se për informacione publike s’mund të garantohet përjashtimi tërësor nga krejt motorët e kërkimeve.
     title: Privatësi dhe shtrirje
+    view_relays: Administroni reletë tuaja
   privacy_policy:
     title: Rregulla Privatësie
   reactions:
@@ -2220,6 +2201,11 @@ sq:
     remove_selected_followers: Hiq ndjekësit e përzgjedhur
     remove_selected_follows: Hiqe ndjekjen e përdoruesve të përzgjedhur
     status: Gjendje llogarie
+  relay_preferences:
+    explanation_html: Këto janë rele me të cilat mund të lidhet përkatësia %{domain}. <strong>Reletë Fedivers mund të ndihmojnë që postimet tuaja publike të mbërrijnë te një publik më i gjerë.</strong> Nëse zgjidhni përdorimin e një releje, postimet tuaja <strong>publike</strong> do të ndahen me relenë, e cila mund t’i ndajë më tej me të tjerë. Lloje të tjera postimesh s’dërgohen kurrë në rele.
+    opt_in: Zgjidhni ndarjen me të tjerë
+    relay: Rele
+    title: Parapëlqime releje
   remote_follow:
     missing_resource: S’u gjet dot URL-ja e domosdoshme e ridrejtimit për llogarinë tuaj
   reports:
