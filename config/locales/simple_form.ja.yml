@@ -261,7 +261,7 @@ ja:
         setting_reduce_column_radius: カラムの角丸を控えめにする
         setting_reduce_motion: アニメーションの動きを減らす
         setting_sidebar_composer: サイドバーに投稿欄を表示する
-        setting_split_default_privacy_discoverable: 公開フィードと検索結果で自分の投稿を見つけられるようにする
+        setting_split_default_privacy_discoverable: 公開タイムラインと検索結果で自分の投稿を見つけられるようにする
         setting_square_avatars: アイコンを角丸四角で表示する
         setting_system_font_ui: システムのデフォルトフォントを使う
         setting_system_scrollbars_ui: システムのデフォルトのスクロールバーを使う
