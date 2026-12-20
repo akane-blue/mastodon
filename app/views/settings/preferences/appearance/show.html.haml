@@ -83,7 +83,7 @@
     %h2= t 'appearance.optional_feature'
 
     .fields-group
-      = ff.input :'web.crop_attachment_thumbnails_on_timeline', wrapper: :with_label, recommended: true, label: I18n.t('simple_form.labels.defaults.crop_attachment_thumbnails_on_timeline'), hint: I18n.t('simple_form.hints.defaults.crop_attachment_thumbnails_on_timeline')
+      = ff.input :'web.crop_attachment_thumbnails_on_timeline', wrapper: :with_label, recommended: :recommended, label: I18n.t('simple_form.labels.defaults.crop_attachment_thumbnails_on_timeline'), hint: I18n.t('simple_form.hints.defaults.crop_attachment_thumbnails_on_timeline')
 
     .fields-group
       = ff.input :'web.hide_translate_button', wrapper: :with_label, label: I18n.t('simple_form.labels.defaults.setting_hide_translate_button')
@@ -160,7 +160,7 @@
 
     .fields-group
       = ff.input :'web.advanced_layout',
-                 recommended: true, 
+                 recommended: :recommended,
                  hint: I18n.t('simple_form.hints.defaults.setting_advanced_layout'),
                  label: I18n.t('simple_form.labels.defaults.setting_advanced_layout'),
                  wrapper: :with_label
