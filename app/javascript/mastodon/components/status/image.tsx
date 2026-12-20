@@ -52,10 +52,12 @@ export const StatusImage: React.FC<
 
   return (
     <div
+      // Before the spread, so a `data-index` passed by callers that do not
+      // use the `index` prop (e.g. the composer) is not overwritten.
+      data-index={index}
       {...props}
       className={classNames(classes.image, className)}
       data-color-scheme='dark'
-      data-index={index}
       style={wrapperStyle}
     >
       {(sensitive || !loaded) && attachment.blurhash && (
