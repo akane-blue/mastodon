@@ -11,7 +11,15 @@
     min-width: 120px;
     max-width: min(100%, 400px);
     aspect-ratio: var(--aspect);
+
+    // Takes over a `max-height` set by the caller (e.g. quotes), so the
+    // image shrinks with its aspect ratio instead of being cropped.
+    max-height: inherit;
   }
+}
+
+.mediaSingleContainer {
+  max-height: inherit;
 }
 
 // The aspect ratio is on the outer element, so a `max-height` set by the

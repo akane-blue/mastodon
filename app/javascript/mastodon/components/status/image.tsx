@@ -182,6 +182,7 @@ export const StatusImageGrid: React.FC<
           classes.mediaRoot,
           classes.mediaSingle,
         )}
+        containerClassName={classes.mediaSingleContainer}
         {...props}
       >
         {children}
