@@ -187,16 +187,19 @@ export const StatusImageGrid: React.FC<
     );
   }
 
+  // The grid is its own element inside Conceal, so the layout selectors
+  // (`data-number`) and the grid live on the same node, and the blurred
+  // background copy that Conceal renders is laid out as a grid too.
   return (
     <Conceal
       active={sensitive}
       blurBackground
       className={classNames(className, classes.mediaRoot)}
-      containerClassName={classes.mediaGrid}
-      data-number={count}
       {...props}
     >
-      {children}
+      <div className={classes.mediaGrid} data-number={count}>
+        {children}
+      </div>
     </Conceal>
   );
 };
