@@ -31,6 +31,7 @@ import { fetchServer, fetchServerTranslationLanguages } from '../../actions/serv
 import { expandHomeTimeline } from '../../actions/timelines';
 import { initialState, forceSingleColumn, me, owner, singleUserMode, trendsEnabled, landingPage, localLiveFeedAccess, disableHoverCards, domain } from '../../initial_state';
 
+import { focusComposer, isFocusComposerOnN } from '@/mastodon/features/compose/focus_hotkey';
 import { minimizeComposerToggle, openNewComposer } from '@/mastodon/reducers/slices/composer';
 
 import { BundleColumnError } from './components/bundle_column_error';
@@ -475,6 +476,11 @@ class UI extends PureComponent {
     this.props.dispatch(minimizeComposerToggle());
   };
 
+  handleHotkeyFocusCompose = e => {
+    e.preventDefault();
+    this.props.dispatch(focusComposer());
+  };
+
   handleHotkeyStartNewPost = e => {
     e.preventDefault();
     this.props.dispatch(openNewComposer());
@@ -612,7 +618,7 @@ class UI extends PureComponent {
 
     const handlers = {
       help: this.handleHotkeyToggleHelp,
-      new: this.handleHotkeyToggleCompose,
+      new: isFocusComposerOnN ? this.handleHotkeyFocusCompose : this.handleHotkeyToggleCompose,
       search: this.handleHotkeySearch,
       forceNew: this.handleHotkeyStartNewPost,
       newMessage: this.handleHotkeyNewMessage,

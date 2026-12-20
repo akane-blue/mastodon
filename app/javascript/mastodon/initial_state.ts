@@ -26,6 +26,7 @@ interface InitialStateMeta {
   expand_spoilers?: boolean;
   hide_translate_button: boolean;
   sidebar_composer?: boolean;
+  focus_composer_on_n?: boolean;
   limited_federation_mode: boolean;
   locale: string;
   mascot: string | null;
@@ -146,6 +147,7 @@ export const searchEnabled = getMeta('search_enabled');
 export const trendsEnabled = getMeta('trends_enabled');
 export const showTrends = getMeta('show_trends');
 export const sidebarComposer = getMeta('sidebar_composer');
+export const focusComposerOnN = getMeta('focus_composer_on_n');
 export const singleUserMode = getMeta('single_user_mode');
 export const source_url = getMeta('source_url');
 export const localLiveFeedAccess = getMeta('local_live_feed_access');

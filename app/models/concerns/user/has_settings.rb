@@ -198,4 +198,8 @@ module User::HasSettings
   def setting_bigger_publish
     settings['web.mod_bigger_publish']
   end
+
+  def setting_focus_composer_on_n
+    settings['web.mod_focus_composer_on_n']
+  end
 end
