@@ -52,10 +52,12 @@ export const StatusImage: React.FC<
 
   return (
     <div
+      // Before the spread, so a `data-index` passed by callers that do not
+      // use the `index` prop (e.g. the composer) is not overwritten.
+      data-index={index}
       {...props}
       className={classNames(classes.image, className)}
       data-color-scheme='dark'
-      data-index={index}
       style={wrapperStyle}
     >
       {(sensitive || !loaded) && attachment.blurhash && (
@@ -180,6 +182,7 @@ export const StatusImageGrid: React.FC<
           classes.mediaRoot,
           classes.mediaSingle,
         )}
+        containerClassName={classes.mediaSingleContainer}
         {...props}
       >
         {children}
@@ -187,16 +190,24 @@ export const StatusImageGrid: React.FC<
     );
   }
 
+  // The grid is its own element inside Conceal, so the layout selectors
+  // (`data-number`) and the grid live on the same node, and the blurred
+  // background copy that Conceal renders is laid out as a grid too.
   return (
     <Conceal
       active={sensitive}
       blurBackground
-      className={classNames(className, classes.mediaRoot)}
-      containerClassName={classes.mediaGrid}
-      data-number={count}
+      className={classNames(
+        className,
+        classes.mediaRoot,
+        classes.mediaGridRoot,
+      )}
+      containerClassName={classes.mediaGridContainer}
       {...props}
     >
-      {children}
+      <div className={classes.mediaGrid} data-number={count}>
+        {children}
+      </div>
     </Conceal>
   );
 };
