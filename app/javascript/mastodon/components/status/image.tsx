@@ -196,7 +196,12 @@ export const StatusImageGrid: React.FC<
     <Conceal
       active={sensitive}
       blurBackground
-      className={classNames(className, classes.mediaRoot)}
+      className={classNames(
+        className,
+        classes.mediaRoot,
+        classes.mediaGridRoot,
+      )}
+      containerClassName={classes.mediaGridContainer}
       {...props}
     >
       <div className={classes.mediaGrid} data-number={count}>

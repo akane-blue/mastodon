@@ -14,13 +14,25 @@
   }
 }
 
+// The aspect ratio is on the outer element, so a `max-height` set by the
+// caller (e.g. quotes) shrinks the grid instead of cropping it. The explicit
+// width keeps `max-height` from also narrowing it through the aspect ratio.
+.mediaGridRoot {
+  width: 100%;
+  aspect-ratio: 3/2;
+}
+
+.mediaGridContainer {
+  height: 100%;
+}
+
 // Sets the border radius for the grid, ensuring items are flush.
 .mediaGrid {
   display: grid;
   gap: var(--space-half);
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(2, 1fr);
-  aspect-ratio: 3/2;
+  height: 100%;
 
   a {
     border-radius: 0;
