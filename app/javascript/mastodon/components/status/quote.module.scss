@@ -105,6 +105,10 @@ a.nestedQuote {
   position: absolute;
   inset-block-end: var(--space-2);
   inset-inline-start: var(--space-2);
+
+  // Shown above the link around the thumbnail, without blocking it.
+  z-index: 1;
+  pointer-events: none;
   padding: var(--space-1) var(--space-half);
   background: var(--color-bg-highlight);
   border-radius: var(--radius-2);

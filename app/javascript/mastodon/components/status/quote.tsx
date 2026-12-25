@@ -318,7 +318,7 @@ const QuotedStatusBody: React.FC<{
       )}
 
       {mainAttachment?.type === 'video' && (
-        <div className={classes.media}>
+        <StatusImageGrid className={classes.media} count={1}>
           <StatusImage
             statusId={linkStatus ? status.id : undefined}
             attachment={mainAttachment}
@@ -331,7 +331,7 @@ const QuotedStatusBody: React.FC<{
               {duration}
             </div>
           </StatusImage>
-        </div>
+        </StatusImageGrid>
       )}
 
       {imageAttachments.length > 0 && (
