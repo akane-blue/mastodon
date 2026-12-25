@@ -1,5 +1,6 @@
 import { Semaphore } from 'async-mutex';
 
+import { applyFavouriteStyle } from './favourite_style';
 import { isLocaleLoaded, setLocale } from './global_locale';
 import type { LocaleData } from './global_locale';
 
@@ -30,6 +31,6 @@ export async function loadLocale() {
 
     const { default: localeData } = await localeFile();
 
-    setLocale({ messages: localeData, locale });
+    setLocale({ messages: applyFavouriteStyle(localeData), locale });
   });
 }

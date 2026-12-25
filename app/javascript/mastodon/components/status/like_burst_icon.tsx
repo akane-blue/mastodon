@@ -1,10 +1,9 @@
 import classNames from 'classnames';
 
-import { HeartIcon } from '@phosphor-icons/react';
-
 import type { IconProp } from '../icon';
 
 import classes from './like_burst_icon.module.scss';
+import { LikeIcon } from './like_icon';
 
 const CENTER_X = 128;
 const CENTER_Y = 136;
@@ -34,7 +33,7 @@ const WAVE_2 = confetti(0.08, 252, 9, WAVE_2_COLORS);
 
 const likeBurstIcon = (weight: 'regular' | 'fill'): IconProp => {
   const LikeBurstIcon: IconProp = ({ className, ...props }) => (
-    <HeartIcon
+    <LikeIcon
       {...props}
       className={classNames(className, classes.likeBurstIcon)}
       weight={weight}
@@ -58,7 +57,7 @@ const likeBurstIcon = (weight: 'regular' | 'fill'): IconProp => {
           <circle key={dot.fill} {...dot} />
         ))}
       </g>
-    </HeartIcon>
+    </LikeIcon>
   );
   return LikeBurstIcon;
 };

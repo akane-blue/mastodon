@@ -6,7 +6,6 @@ import {
   UserIcon,
   GearIcon,
   CirclesFourIcon,
-  HeartIcon,
   BookmarkSimpleIcon,
   UsersThreeIcon,
   ProhibitIcon,
@@ -28,6 +27,7 @@ import {
   MenuItemGroup,
   MenuItemLink,
 } from '@/mastodon/components/menu';
+import { StatusLikeIcon } from '@/mastodon/components/status/icons';
 import { useAccount } from '@/mastodon/hooks/useAccount';
 import { useIdentity } from '@/mastodon/identity_context';
 import { domain } from '@/mastodon/initial_state';
@@ -84,7 +84,7 @@ export const AccountMenuItems: React.FC<{
         />
       </MenuItemLink>
 
-      <MenuItemLink to='/favourites' icon={HeartIcon}>
+      <MenuItemLink to='/favourites' icon={StatusLikeIcon}>
         <FormattedMessage
           id='navigation_bar.liked_posts'
           defaultMessage='Liked Posts'
