@@ -53,6 +53,7 @@ import {
 } from './hooks';
 import { StatusImage, StatusImageGrid } from './image';
 import classes from './quote.module.scss';
+import { useQuoteMediaSpoiler } from './quote_media_spoiler';
 import { accountStatusLinkProps, statusLink } from './utils';
 
 type StatusQuoteProps = TQuotedStatus & { parentId: string };
@@ -221,7 +222,8 @@ const QuotedStatusBody: React.FC<{
 
     return formatter.format({ hours, minutes, seconds });
   }, [mainAttachment?.meta?.original?.duration]);
-  const sensitive = status.sensitive;
+  const { concealed: sensitive, controls: mediaControls } =
+    useQuoteMediaSpoiler(status.sensitive);
 
   const poll = useAppSelector((state) => state.polls[status.poll ?? '']);
   const inReplyToAccount = useAppSelector((state) =>
@@ -318,7 +320,7 @@ const QuotedStatusBody: React.FC<{
       )}
 
       {mainAttachment?.type === 'video' && (
-        <div className={classes.media}>
+        <StatusImageGrid className={classes.media} count={1}>
           <StatusImage
             statusId={linkStatus ? status.id : undefined}
             attachment={mainAttachment}
@@ -330,8 +332,9 @@ const QuotedStatusBody: React.FC<{
 
               {duration}
             </div>
+            {mediaControls}
           </StatusImage>
-        </div>
+        </StatusImageGrid>
       )}
 
       {imageAttachments.length > 0 && (
@@ -341,15 +344,18 @@ const QuotedStatusBody: React.FC<{
         >
           {imageAttachments.map((attachment, index) => (
             <StatusImage
-              showAlt
+              showAlt={!sensitive}
               statusId={linkStatus ? status.id : undefined}
               attachment={attachment}
               sensitive={sensitive}
               key={attachment.id}
               aria-label={attachment.description}
               index={index}
-            />
+            >
+              {imageAttachments.length === 1 && mediaControls}
+            </StatusImage>
           ))}
+          {imageAttachments.length > 1 && mediaControls}
         </StatusImageGrid>
       )}
     </>

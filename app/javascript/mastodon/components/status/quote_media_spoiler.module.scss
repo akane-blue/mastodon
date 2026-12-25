@@ -1,0 +1,19 @@
+// Both are placed inside the image for a single attachment, and inside the
+// grid for several, so they never extend past the media.
+.overlay {
+  position: absolute;
+  inset: 0;
+
+  // Stay above the extended clickable area of the card's primary link
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+.concealButton {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2);
+  z-index: 2;
+}
