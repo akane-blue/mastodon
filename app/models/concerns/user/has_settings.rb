@@ -198,4 +198,8 @@ module User::HasSettings
   def setting_bigger_publish
     settings['web.mod_bigger_publish']
   end
+
+  def setting_favourite_style
+    settings['web.mod_favourite_style']
+  end
 end
